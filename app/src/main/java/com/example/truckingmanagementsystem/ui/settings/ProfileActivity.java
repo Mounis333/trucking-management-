@@ -1,0 +1,18 @@
+package com.example.truckingmanagementsystem.ui.settings;
+
+import android.os.Bundle;
+import com.example.truckingmanagementsystem.R;
+import com.example.truckingmanagementsystem.databinding.ActivityDetailBinding;
+import com.example.truckingmanagementsystem.ui.base.BaseActivity;
+
+public class ProfileActivity extends BaseActivity {
+    private ActivityDetailBinding binding;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        binding = ActivityDetailBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        setupToolbar(binding.toolbar, getString(R.string.profile), true);
+    }
+}

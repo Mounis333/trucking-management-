@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_bottom_dashboard"
+        android:icon="@android:drawable/ic_menu_info_details"
+        android:title="@string/nav_dashboard" />
+    <item
+        android:id="@+id/nav_bottom_dispatch"
+        android:icon="@android:drawable/ic_menu_upload"
+        android:title="@string/nav_dispatch" />
+    <item
+        android:id="@+id/nav_bottom_fleet"
+        android:icon="@android:drawable/ic_menu_directions"
+        android:title="@string/nav_fleet" />
+    <item
+        android:id="@+id/nav_bottom_tracking"
+        android:icon="@android:drawable/ic_menu_mapmode"
+        android:title="@string/nav_tracking" />
+    <item
+        android:id="@+id/nav_bottom_more"
+        android:icon="@android:drawable/ic_menu_more"
+        android:title="@string/nav_more" />
+</menu>

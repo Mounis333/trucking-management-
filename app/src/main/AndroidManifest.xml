@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" 
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" 
+        android:maxSdkVersion="32"
+        tools:ignore="ScopedStorage" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application
+        android:name=".TruckProApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/ic_app_logo_new"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_app_logo_new"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.TruckingManagementSystem"
+        android:usesCleartextTraffic="true">
+        
+        <!-- Splash Activity -->
+        <activity
+            android:name=".ui.splash.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.TruckingManagementSystem.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        
+        <!-- Auth Activities -->
+        <activity android:name=".ui.auth.LoginActivity" 
+            android:theme="@style/Theme.TruckingManagementSystem.Auth" />
+        <activity android:name=".ui.auth.RegisterActivity" 
+            android:theme="@style/Theme.TruckingManagementSystem.Auth" />
+        <activity android:name=".ui.auth.ForgotPasswordActivity" 
+            android:theme="@style/Theme.TruckingManagementSystem.Auth" />
+        
+        <!-- Main Dashboard -->
+        <activity 
+            android:name=".ui.dashboard.DashboardActivity"
+            android:launchMode="singleTop" />
+        
+        <!-- Fleet Management -->
+        <activity android:name=".ui.fleet.TruckListActivity" />
+        <activity android:name=".ui.fleet.TruckDetailActivity" />
+        <activity android:name=".ui.fleet.AddEditTruckActivity" />
+        <activity android:name=".ui.fleet.DriverListActivity" />
+        <activity android:name=".ui.fleet.DriverDetailActivity" />
+        <activity android:name=".ui.fleet.AddEditDriverActivity" />
+        <activity android:name=".ui.fleet.TrailerListActivity" />
+        <activity android:name=".ui.fleet.TrailerDetailActivity" />
+        <activity android:name=".ui.fleet.AddEditTrailerActivity" />
+        
+        <!-- Dispatch & Loads -->
+        <activity android:name=".ui.dispatch.LoadListActivity" />
+        <activity android:name=".ui.dispatch.LoadDetailActivity" />
+        <activity android:name=".ui.dispatch.AddEditLoadActivity" />
+        <activity android:name=".ui.dispatch.AssignLoadActivity" />
+        <activity android:name=".ui.dispatch.DispatchBoardActivity" />
+        <activity android:name=".ui.dispatch.DocumentScannerActivity" />
+        <activity android:name=".ui.dispatch.RoutePlanningActivity" />
+        <activity android:name=".ui.dispatch.SchedulingActivity" />
+        
+        <!-- Tracking -->
+        <activity android:name=".ui.tracking.LiveTrackingActivity" />
+        <activity android:name=".ui.tracking.RouteDetailActivity" />
+        
+        <!-- Compliance -->
+        <activity android:name=".ui.compliance.HosLogActivity" />
+        <activity android:name=".ui.compliance.DvirActivity" />
+        <activity android:name=".ui.compliance.ComplianceOverviewActivity" />
+        
+        <!-- Customers -->
+        <activity android:name=".ui.customers.CustomerListActivity" />
+        <activity android:name=".ui.customers.CustomerDetailActivity" />
+        <activity android:name=".ui.customers.AddEditCustomerActivity" />
+        
+        <!-- Finance -->
+        <activity android:name=".ui.finance.FinancialDashboardActivity" />
+        <activity android:name=".ui.finance.InvoiceListActivity" />
+        <activity android:name=".ui.finance.InvoiceDetailActivity" />
+        <activity android:name=".ui.finance.CreateInvoiceActivity" />
+        <activity android:name=".ui.finance.ExpenseListActivity" />
+        <activity android:name=".ui.finance.AddExpenseActivity" />
+        
+        <!-- Reports -->
+        <activity android:name=".ui.reports.ReportsActivity" />
+        <activity android:name=".ui.reports.ScorecardActivity" />
+        
+        <!-- Messages -->
+        <activity android:name=".ui.messages.MessagesActivity" />
+        <activity android:name=".ui.messages.ChatActivity" />
+        
+        <!-- Settings -->
+        <activity android:name=".ui.settings.SettingsActivity" />
+        <activity android:name=".ui.settings.ProfileActivity" />
+        <activity android:name=".ui.settings.CompanySettingsActivity" />
+        
+        <!-- Location Tracking Service -->
+        <service
+            android:name=".service.LocationTrackingService"
+            android:foregroundServiceType="location"
+            android:exported="false" />
+            
+        <!-- Firebase Messaging Service -->
+        <service
+            android:name=".service.TruckProMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        
+        <receiver android:name=".service.GeofenceBroadcastReceiver"
+            android:exported="true" />
+            
+        <service android:name=".service.EldSimulatorService" 
+            android:exported="false" />
+
+        <!-- Google Maps API Key -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="YOUR_GOOGLE_MAPS_API_KEY" />
+            
+    </application>
+
+</manifest>
